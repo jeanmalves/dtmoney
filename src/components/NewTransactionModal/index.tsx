@@ -1,6 +1,6 @@
 import * as Dialog from "@radix-ui/react-dialog";
-import { CloseButton, Content, Overlay } from './styles'
-import { XIcon } from "@phosphor-icons/react";
+import { CloseButton, Content, Overlay, TransactionType, TransactionTypeButton } from './styles'
+import { ArrowCircleDownIcon, ArrowCircleUpIcon, XIcon } from "@phosphor-icons/react";
 
 export function NewTransactionModal() {
   return (
@@ -17,6 +17,17 @@ export function NewTransactionModal() {
           <input type="text" placeholder="descrição" required />
           <input type="number" placeholder="preço" required />
           <input type="text" placeholder="categoria" required />
+
+          <TransactionType>
+            <TransactionTypeButton variant="income" >
+              <ArrowCircleUpIcon size={24} />
+              Entrada
+            </TransactionTypeButton>
+            <TransactionTypeButton variant="outcome">
+              <ArrowCircleDownIcon size={24} />
+              Saída
+            </TransactionTypeButton>
+          </TransactionType>
 
           <button type="submit">Cadastrar</button>
         </form>

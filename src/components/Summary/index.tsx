@@ -2,6 +2,7 @@ import { ArrowCircleDownIcon, ArrowCircleUpIcon, CurrencyDollarIcon } from "@pho
 import { SummaryCard, SummaryContainer } from "./styles";
 import { useContext } from "react";
 import { TransactionsContext } from "../../contexts/TransactionsContext";
+import { priceFormatter } from "../../utils/formatter";
 
 export function Summary() {
   const { transactions } = useContext(TransactionsContext);
@@ -28,7 +29,7 @@ export function Summary() {
           <span>Entradas</span>
           <ArrowCircleUpIcon size={32} color="#00b37e" />
         </header>
-        <strong>R$ {sumary.income}</strong>
+        <strong>{priceFormatter.format(sumary.income)}</strong>
       </SummaryCard>
 
       <SummaryCard>
@@ -36,7 +37,7 @@ export function Summary() {
           <span>Saídas</span>
           <ArrowCircleDownIcon size={32} color="#f75a68" />
         </header>
-        <strong>R$ {sumary.outcome}</strong>
+        <strong>{priceFormatter.format(sumary.outcome)}</strong>
       </SummaryCard>
 
       <SummaryCard variant="green">
@@ -44,7 +45,7 @@ export function Summary() {
           <span>Total</span>
           <CurrencyDollarIcon size={32} color="#fff" />
         </header>
-        <strong>R$ {sumary.total}</strong>
+        <strong>{priceFormatter.format(sumary.total)}</strong>
       </SummaryCard>
     </SummaryContainer>
   );

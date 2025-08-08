@@ -15,6 +15,14 @@
       "category": "Alimentação",
       "price": 40,
       "createdAt": "2025-07-29T11:46:33.892Z"
+    },
+    {
+      "description": "almoço fora",
+      "category": "alimentação",
+      "price": 50,
+      "type": "outcome",
+      "createdAt": "2025-08-08T02:40:30.313Z",
+      "id": 3
     }
   ]
 }

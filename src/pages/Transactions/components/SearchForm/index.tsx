@@ -25,12 +25,12 @@ export function SearchForm() {
     resolver: zodResolver(searchFormSchema)
   });
 
-  async function handleSerachTransactions(data: SearchFormInputs) {
+  async function handleSearchTransactions(data: SearchFormInputs) {
     await fetchTransactions(data.query);
   }
 
   return (
-    <SearchFormContainer onSubmit={handleSubmit(handleSerachTransactions)}>
+    <SearchFormContainer onSubmit={handleSubmit(handleSearchTransactions)}>
       <input
         type="text"
         placeholder="Busque por transações"

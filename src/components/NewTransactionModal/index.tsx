@@ -4,13 +4,28 @@ import { ArrowCircleDownIcon, ArrowCircleUpIcon, XIcon } from "@phosphor-icons/r
 import * as z from 'zod';
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import { TransactionsContext } from "../../contexts/TransactionsContext";
+import { Select as CustomSelect } from '../Select';
+import { api } from "../../lib/axios";
+
+interface SelectOption {
+  value: number;
+  label: string;
+}
+
+interface Category {
+  id: number;
+  name: string;
+}
 
 const newTransactionFormSchema = z.object({
   description: z.string(),
   price: z.number(),
-  category: z.string(),
+  category: {
+    id: z.number(),
+    name: z.string()
+  },
   type: z.enum(['income', 'outcome'])
 });
 
@@ -18,6 +33,7 @@ type NewTransactionformInputs = z.infer<typeof newTransactionFormSchema>;
 
 export function NewTransactionModal() {
   const { createTransaction } = useContext(TransactionsContext);
+  const [categoryOptions, setCategoryOptions] = useState<SelectOption[]>([]);
   const { register, handleSubmit, formState: { isSubmitting }, control, reset } = useForm<NewTransactionformInputs>({
     resolver: zodResolver(newTransactionFormSchema)
   })
@@ -33,6 +49,21 @@ export function NewTransactionModal() {
 
     reset();
   }
+
+  useEffect(() => {
+    async function fetchCategories() {
+      const response = await api.get<Category[]>('/categories')
+
+      const categories = response.data?.map((category: Category) => ({
+        value: category.id,
+        label: category.name
+      }));
+
+      setCategoryOptions(categories);
+    }
+
+    fetchCategories();
+  }, [])
 
   return (
     <Dialog.Portal>
@@ -57,11 +88,20 @@ export function NewTransactionModal() {
             required
             {...register('price', { valueAsNumber: true })}
           />
-          <input
-            type="text"
-            placeholder="categoria"
-            required
-            {...register('category')}
+
+          <Controller
+            control={control}
+            name="category"
+            render={({ field }) => {
+              return (
+                <CustomSelect
+                  placeholder='Escolha uma categoria'
+                  options={categoryOptions}
+                  onSelectedOption={(selectedCategory) => field.onChange(selectedCategory)}
+                  noOptionsFoundMessage={'Categoria não encontrada.'}
+                />
+              )
+            }}
           />
 
           <Controller

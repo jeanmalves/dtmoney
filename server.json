@@ -24,5 +24,15 @@
       "createdAt": "2025-08-08T02:40:30.313Z",
       "id": 3
     }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "Alimentação"
+    },
+    {
+      "id": 2,
+      "name": "Transporte"
+    }
   ]
 }

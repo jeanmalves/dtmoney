@@ -19,13 +19,15 @@ interface Category {
   name: string;
 }
 
+const categorySchema = z.object({
+  value: z.number(),
+  label: z.string(),
+});
+
 const newTransactionFormSchema = z.object({
   description: z.string(),
   price: z.number(),
-  category: {
-    id: z.number(),
-    name: z.string()
-  },
+  category: categorySchema,
   type: z.enum(['income', 'outcome'])
 });
 

@@ -42,9 +42,14 @@ export function NewTransactionModal() {
 
   async function handleCreateNewTransaction(data: NewTransactionformInputs) {
     const { description, category, price, type } = data;
+
+    const categoryData = {
+      id: category.value,
+      name: category.label
+    }
     await createTransaction({
       description,
-      category,
+      category: categoryData,
       price,
       type,
     })

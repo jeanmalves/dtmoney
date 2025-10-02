@@ -29,7 +29,7 @@ export function Transactions() {
                       {priceFormatter.format(transaction.price)}
                     </PriceHighLight>
                   </td>
-                  <td>{transaction.category}</td>
+                  <td>{transaction.category.name}</td>
                   <td>{dateFormatter.format(new Date(transaction.createdAt))}</td>
                 </tr>
               ))

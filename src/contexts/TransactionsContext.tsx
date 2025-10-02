@@ -5,7 +5,10 @@ interface Transaction {
   id: string;
   description: string;
   type: 'income' | 'outcome';
-  category: string;
+  category: {
+    id: number;
+    name: string;
+  }
   price: number;
   createdAt: string;
 }
@@ -13,7 +16,10 @@ interface Transaction {
 interface CreateTransactionInput {
   description: string;
   price: number;
-  category: string;
+  category: {
+    id: number;
+    name: string;
+  }
   type: 'income' | 'outcome';
 }
 

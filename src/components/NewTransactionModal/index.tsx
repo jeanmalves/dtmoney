@@ -37,7 +37,10 @@ export function NewTransactionModal() {
   const { createTransaction } = useContext(TransactionsContext);
   const [categoryOptions, setCategoryOptions] = useState<SelectOption[]>([]);
   const { register, handleSubmit, formState: { isSubmitting }, control, reset } = useForm<NewTransactionformInputs>({
-    resolver: zodResolver(newTransactionFormSchema)
+    resolver: zodResolver(newTransactionFormSchema),
+    defaultValues: {
+      category: undefined
+    }
   })
 
   async function handleCreateNewTransaction(data: NewTransactionformInputs) {
@@ -99,16 +102,16 @@ export function NewTransactionModal() {
           <Controller
             control={control}
             name="category"
-            render={({ field }) => {
-              return (
-                <CustomSelect
-                  placeholder='Escolha uma categoria'
-                  options={categoryOptions}
-                  onSelectedOption={(selectedCategory) => field.onChange(selectedCategory)}
-                  noOptionsFoundMessage={'Categoria não encontrada.'}
-                />
-              )
-            }}
+            render={({ field }) => (
+              <CustomSelect
+                value={field.value ?? null}
+                placeholder='Escolha uma categoria'
+                options={categoryOptions}
+                onSelectedOption={(selectedCategory) => field.onChange(selectedCategory)}
+                noOptionsFoundMessage={'Categoria não encontrada.'}
+              />
+            )
+            }
           />
 
           <Controller

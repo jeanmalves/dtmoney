@@ -12,8 +12,9 @@ interface SelectProps {
   placeholder: string;
   onSelectedOption: (option: SingleValue<SelectOption>) => void;
   noOptionsFoundMessage: string;
+  value?: SelectOption | null;
 }
-export function Select({ options, placeholder, onSelectedOption, noOptionsFoundMessage }: SelectProps) {
+export function Select({ options, placeholder, onSelectedOption, noOptionsFoundMessage, value }: SelectProps) {
   const theme = useTheme();
 
   // Custom styles for each part of the ReactSelect component
@@ -100,11 +101,13 @@ export function Select({ options, placeholder, onSelectedOption, noOptionsFoundM
       padding: 0,
     }),
   };
+
   return (
     <ReactSelect
       placeholder={placeholder}
       onChange={onSelectedOption}
       options={options}
+      value={value ?? null}
       noOptionsMessage={() => noOptionsFoundMessage}
       styles={customStyles}
       theme={(selectTheme) => ({

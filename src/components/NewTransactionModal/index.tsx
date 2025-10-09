@@ -93,7 +93,7 @@ export function NewTransactionModal() {
             {...register('description')}
           />
           <input
-            type="number"
+            type="text"
             placeholder="preço"
             required
             {...register('price', { valueAsNumber: true })}

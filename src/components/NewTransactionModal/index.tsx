@@ -8,6 +8,7 @@ import { useContext, useEffect, useState } from "react";
 import { TransactionsContext } from "../../contexts/TransactionsContext";
 import { Select as CustomSelect } from '../Select';
 import { api } from "../../lib/axios";
+import { MoneyInput } from "../MoneyInput";
 
 interface SelectOption {
   value: number;
@@ -92,11 +93,17 @@ export function NewTransactionModal() {
             required
             {...register('description')}
           />
-          <input
-            type="text"
-            placeholder="preço"
-            required
-            {...register('price', { valueAsNumber: true })}
+
+          <Controller
+            control={control}
+            name="price"
+            render={({ field }) => (
+              <MoneyInput
+                value={field.value ?? undefined}
+                onChange={field.onChange}
+                placeholder="R$ 0,00"
+              />
+            )}
           />
 
           <Controller

@@ -19,6 +19,7 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-hook-form": "^7.62.0",
+    "react-number-format": "^5.4.4",
     "react-select": "^5.10.2",
     "styled-components": "^6.1.17",
     "zod": "^4.0.14"

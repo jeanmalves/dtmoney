@@ -61,6 +61,10 @@ export function NewTransactionModal() {
     reset();
   }
 
+  function handleCloseModal() {
+    reset();
+  }
+
   useEffect(() => {
     async function fetchCategories() {
       const response = await api.get<Category[]>('/categories')
@@ -82,7 +86,7 @@ export function NewTransactionModal() {
 
       <Content>
         <Dialog.Title>Nova Transação</Dialog.Title>
-        <CloseButton>
+        <CloseButton onClick={() => handleCloseModal()}>
           <XIcon />
         </CloseButton>
 

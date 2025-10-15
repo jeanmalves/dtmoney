@@ -40,7 +40,10 @@ export function NewTransactionModal() {
   const { register, handleSubmit, formState: { isSubmitting }, control, reset } = useForm<NewTransactionformInputs>({
     resolver: zodResolver(newTransactionFormSchema),
     defaultValues: {
-      category: undefined
+      category: undefined,
+      price: undefined,
+      type: undefined,
+      description: ''
     }
   })
 

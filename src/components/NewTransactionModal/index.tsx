@@ -37,7 +37,16 @@ type NewTransactionformInputs = z.infer<typeof newTransactionFormSchema>;
 export function NewTransactionModal() {
   const { createTransaction } = useContext(TransactionsContext);
   const [categoryOptions, setCategoryOptions] = useState<SelectOption[]>([]);
-  const { register, handleSubmit, formState: { isSubmitting }, control, reset } = useForm<NewTransactionformInputs>({
+  const {
+    register,
+    handleSubmit,
+    formState: {
+      isSubmitting,
+      isSubmitSuccessful
+    },
+    control,
+    reset
+  } = useForm<NewTransactionformInputs>({
     resolver: zodResolver(newTransactionFormSchema),
     defaultValues: {
       category: undefined,
@@ -60,8 +69,6 @@ export function NewTransactionModal() {
       price,
       type,
     })
-
-    reset();
   }
 
   function handleCloseModal() {
@@ -82,6 +89,10 @@ export function NewTransactionModal() {
 
     fetchCategories();
   }, [])
+
+  useEffect(() => {
+    reset()
+  }, [isSubmitSuccessful, reset])
 
   return (
     <Dialog.Portal>
@@ -106,7 +117,7 @@ export function NewTransactionModal() {
             name="price"
             render={({ field }) => (
               <MoneyInput
-                value={field.value ?? undefined}
+                value={field.value ?? ""}
                 onChange={field.onChange}
                 placeholder="R$ 0,00"
               />

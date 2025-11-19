@@ -1,24 +1,44 @@
-import { useContext } from "react";
-import { TransactionsContext } from "../contexts/TransactionsContext";
+import { useEffect, useState } from "react";
+import { api } from "../lib/axios";
+
+interface SummaryResponse {
+  income: number;
+  outcome: number;
+  total: number;
+}
 
 export function useSummary() {
-  const { transactions } = useContext(TransactionsContext);
-
-  const sumary = transactions.reduce((acc, transaction) => {
-    if (transaction.type === 'income') {
-      acc.income += transaction.price;
-      acc.total += transaction.price;
-    } else {
-      acc.outcome += transaction.price;
-      acc.total -= transaction.price;
-    }
-
-    return acc;
-  }, {
+  const [summary, setSummary] = useState<SummaryResponse>({
     income: 0,
     outcome: 0,
     total: 0
-  })
+  });
 
-  return sumary;
+  useEffect(() => {
+    async function fetchSummary() {
+      const summaryData = await calculateSummary();
+      setSummary(summaryData);
+    }
+
+    fetchSummary();
+  }, []);
+
+  return summary;
+}
+
+async function calculateSummary() {
+
+  const response = await api.get<SummaryResponse>('/transactions/summary')
+
+  const summary = { ...response.data };
+
+  if (!summary) {
+    return {
+      income: 0,
+      outcome: 0,
+      total: 0
+    }
+  }
+
+  return summary;
 }

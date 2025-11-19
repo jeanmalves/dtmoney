@@ -20,6 +20,10 @@ interface Category {
   name: string;
 }
 
+interface CategoriesResponse {
+  categories: Category[];
+}
+
 const categorySchema = z.object({
   value: z.number(),
   label: z.string(),
@@ -77,9 +81,9 @@ export function NewTransactionModal() {
 
   useEffect(() => {
     async function fetchCategories() {
-      const response = await api.get<Category[]>('/categories')
+      const response = await api.get<CategoriesResponse>('/categories')
 
-      const categories = response.data?.map((category: Category) => ({
+      const categories = response.data.categories.map((category: Category) => ({
         value: category.id,
         label: category.name
       }));

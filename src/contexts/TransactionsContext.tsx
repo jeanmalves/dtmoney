@@ -13,6 +13,10 @@ interface Transaction {
   createdAt: string;
 }
 
+interface TransactionsResponse {
+  transactions: Transaction[];
+}
+
 interface CreateTransactionInput {
   description: string;
   price: number;
@@ -39,7 +43,7 @@ export function TransactionsProvider({ children }: TransactionsProviderProps) {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
 
   async function fetchTransactions(query?: string) {
-    const response = await api.get('/transactions', {
+    const response = await api.get<TransactionsResponse>('/transactions', {
       params: {
         q: query,
         _sort: 'createdAt',
@@ -47,7 +51,9 @@ export function TransactionsProvider({ children }: TransactionsProviderProps) {
       }
     });
 
-    setTransactions(response.data);
+    const { transactions } = response.data;
+
+    setTransactions(transactions);
   }
 
   async function createTransaction(newTransaction: CreateTransactionInput) {
